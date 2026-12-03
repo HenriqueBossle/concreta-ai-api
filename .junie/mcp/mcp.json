@@ -1,0 +1,11 @@
+{
+    "mcpServers": {
+        "laravel-boost": {
+            "command": "/usr/bin/php8.3",
+            "args": [
+                "/opt/lampp/htdocs/projetos/concreta-ai/concreta-ai-api/artisan",
+                "boost:mcp"
+            ]
+        }
+    }
+}
