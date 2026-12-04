@@ -11,7 +11,7 @@ class Construction extends Model
         "name",
         "customer",
         "municipality_ibge",
-        "tecnical_lead"
+        "tecnical_lead" //Responsavel tecnico
     ];
 
     public function concreting() : HasMany{

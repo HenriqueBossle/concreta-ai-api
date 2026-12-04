@@ -2,21 +2,24 @@
 
 namespace App\Models;
 
+use App\Enums\RiskAssessmentLevel;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class RiskAssessment extends Model
 {
     protected $fillable = [
-        "level",
-        "score",
-        "reasons"
+        "level", //nivel de risco ex: ALTO|MEDIO|BAIXO
+        "score", //pontuacao
+        "reasons" //motivo
     ];
 
     protected function casts(): array
     {
         return [
-            'reasons' => 'array',
+            "level" => RiskAssessmentLevel::class,
+            "score" => "integer",
+            "reasons" => "array",
         ];
     }
 
