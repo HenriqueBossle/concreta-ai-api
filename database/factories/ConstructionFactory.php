@@ -18,8 +18,8 @@ class ConstructionFactory extends Factory
     public function definition(): array
     {
         return [
-            "name" => $this->faker->randomElement(['Residencial', 'Edifício', 'Condomínio', 'Casa', 'Pavilhão']) . ' ' . $this->faker->customer(),
-            "customer" => $this->faker->randomElement([$this->faker->name, $this->faker->company]),
+            "name" => $this->faker->randomElement(['Residencial', 'Edifício', 'Condomínio', 'Casa', 'Pavilhão']),
+            "customer" => $this->faker->name,
             "municipality_ibge" => (string) $this->faker->numberBetween(4300000, 4399999),
             "tecnical_lead" => $this->faker->name
         ];
