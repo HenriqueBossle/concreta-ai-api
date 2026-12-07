@@ -36,7 +36,7 @@ return [
     ],
 
     'inmet' => [
-        'inmet_tempo_base_url' => env('INMET_TEMPO_BASE_URL'), 
+        'inmet_estacoes_base_url' => env('INMET_ESTACOES_BASE_URL'), 
         'inmet_municipio_previsao_base_url' => env('INMET_MUNICIPIO_PREVISAO_BASE_URL')
         
     ]
