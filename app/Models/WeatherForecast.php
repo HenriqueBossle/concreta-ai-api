@@ -27,6 +27,8 @@ class WeatherForecast extends Model
             "shift" => Shift::class,
             "temp_max" => "decimal:1", 
             "temp_min"=> "decimal:1",
+            "rain" => "decimal:1",
+            "wind" => "decimal:1",
             "source" => WeatherForecastSource::class,
             "queried_at" => "datetime",
         ];
