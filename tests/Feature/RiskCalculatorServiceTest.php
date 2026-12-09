@@ -7,7 +7,7 @@ use App\Services\RiskCalculatorService;
 it('calculates risk', function () {
 
     $weatherForecast = new WeatherForecast([
-        'rain' => 20,
+        'rain' => 12,
         'wind' => 40,
         'temp_max' => 30,
         'temp_min' => 15,
@@ -26,7 +26,12 @@ it('calculates risk', function () {
         ]),
         new RiskRule([
             'variable' => 'temp_max',
-            'threshold' => 38,
+            'threshold' => 40,
+            'weight' => 1,
+        ]),
+        new RiskRule([
+            'variable' => 'temp_min',
+            'threshold' => 5,
             'weight' => 1,
         ]),
 

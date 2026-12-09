@@ -18,7 +18,19 @@ class RiskCalculatorService
 
             $value = $weatherForecast->$variable;
 
-            if ($value > $threshold) {
+            if ($value === null) {
+                continue;
+            }
+
+            $triggered = false;
+
+            if ($variable === 'temp_min') {
+                $triggered = $value < $threshold;
+            } else {
+                $triggered = $value > $threshold;
+            }
+
+            if ($triggered) {
                 $totalScore += $weight;
 
                 $reasons[] = [
