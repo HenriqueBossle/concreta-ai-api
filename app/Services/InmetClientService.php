@@ -25,9 +25,6 @@ class InmetClientService{
             }
         );
             
-        
-        
- 
     }
 
     public function getForecastSeasons(){
