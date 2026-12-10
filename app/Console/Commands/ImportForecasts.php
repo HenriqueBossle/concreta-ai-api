@@ -4,7 +4,6 @@ namespace App\Console\Commands;
 
 use App\Models\Construction;
 use App\Services\InmetClientService;
-use Error;
 use Illuminate\Console\Command;
 use Symfony\Component\Console\Attribute\AsCommand;
 
@@ -19,14 +18,16 @@ class ImportForecasts extends Command
             ->whereNotNull('municipality_ibge')
             ->get()
             ->unique('municipality_ibge');
-
-        try{
-            foreach($constructions as $construction){
+        foreach($constructions as $construction){
+            try{
                 $inmetClientService->getForecastMunicipality($construction);
                 $this->info("Executando a importação da previsão do INMET...");
+                
+            } catch(\Throwable $e) {
+                $this->error("Erro no município {$construction->municipality_ibge}: " . $e->getMessage());
+                report($e);
+                continue;
             }
-        } catch(Error $e) {
-            $this->info("Erro em importar previsão do INMET " . $e);
         }
         $this->info('Processo de importação finalizado.');
 
