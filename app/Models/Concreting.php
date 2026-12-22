@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 class Concreting extends Model
 {
     protected $fillable = [
+        'construction_id',
         'date',
         'shift', // turno
         'volume_m3',

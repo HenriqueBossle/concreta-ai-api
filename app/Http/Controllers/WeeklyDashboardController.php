@@ -2,8 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\WeeklyDashboardRequest;
 use App\Services\WeeklyDashboardService;
-use Illuminate\Http\Request;
 
 class WeeklyDashboardController extends Controller
 {
@@ -12,9 +12,9 @@ class WeeklyDashboardController extends Controller
      */
     public function __construct(private WeeklyDashboardService $service) {}
 
-    public function __invoke(Request $request)
+    public function __invoke(WeeklyDashboardRequest $request)
     {
-        $data = $this->service->getData($request->string('start')->toString());
+        $data = $this->service->getData($request->validated('start'));
 
         return response()->json($data);
     }
