@@ -12,6 +12,8 @@ class ConcretingController extends Controller
 {
     public function index(?Construction $construction = null)
     {
+        $this->authorize('viewAny', Concreting::class);
+
         $concretings = $construction
             ? $construction->concreting()->paginate(15)
             : Concreting::paginate(15);
@@ -21,6 +23,8 @@ class ConcretingController extends Controller
 
     public function store(StoreConcretingRequest $request, Construction $construction)
     {
+        $this->authorize('create', Concreting::class);
+
         $concreting = $construction->concreting()->create($request->validated());
 
         return response()->json($concreting, 201);
@@ -28,19 +32,27 @@ class ConcretingController extends Controller
 
     public function show(Concreting $concreting)
     {
+        $this->authorize('view', $concreting);
+
         return new ConcretingResource($concreting);
     }
 
     public function update(UpdateConcretingRequest $request, Concreting $concreting)
     {
+        $this->authorize('update', $concreting);
+
         $data = $request->validated();
         $concreting->update($data);
+
         return new ConcretingResource($concreting);
     }
 
     public function destroy(Concreting $concreting)
     {
+        $this->authorize('delete', $concreting);
+
         $concreting->delete();
+
         return response()->noContent();
     }
 }
