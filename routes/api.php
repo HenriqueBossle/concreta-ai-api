@@ -1,15 +1,27 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ConcretingController;
 use App\Http\Controllers\ConstructionController;
 use App\Http\Controllers\ReschedulingSuggestionController;
+use App\Http\Controllers\UserController;
 use App\Http\Controllers\WeeklyDashboardController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
+Route::post('/register', [AuthController::class, 'register']);
+Route::post('/login', [AuthController::class, 'login']);
+
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', function (Request $request) {
         return $request->user();
+    });
+
+    Route::post('/logout', [AuthController::class, 'logout']);
+
+
+    Route::middleware('role:admin')->group(function () {
+        Route::apiResource('users', UserController::class);
     });
 
     Route::apiResource('constructions', ConstructionController::class)->except('create', 'edit');
