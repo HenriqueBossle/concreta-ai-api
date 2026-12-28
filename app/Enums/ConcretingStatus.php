@@ -2,9 +2,9 @@
 
 namespace App\Enums;
 
-enum ConcretingStatus : string
+enum ConcretingStatus: string
 {
-    case Scheduled = 'SCHEDULED'; //agendada
-    case Rescheduled = 'RESCHEDULED'; //reagendada
+    case Scheduled = 'SCHEDULED'; // agendada
+    case Rescheduled = 'RESCHEDULED'; // reagendada
     case Completed = 'COMPLETED';
 }

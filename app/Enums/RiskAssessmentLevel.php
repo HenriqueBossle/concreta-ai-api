@@ -2,7 +2,7 @@
 
 namespace App\Enums;
 
-enum RiskAssessmentLevel : string
+enum RiskAssessmentLevel: string
 {
     case Low = 'LOW';
     case Medium = 'MEDIUM';

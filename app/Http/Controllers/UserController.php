@@ -99,14 +99,14 @@ class UserController extends Controller
     {
         if ($user->is($request->user())) {
             return response()->json([
-                'message' => 'Você não pode excluir sua própria conta.'
+                'message' => 'Você não pode excluir sua própria conta.',
             ], 403);
         }
 
         $user->delete();
 
         return response()->json([
-            'message' => 'Usuário excluído com sucesso.'
+            'message' => 'Usuário excluído com sucesso.',
         ]);
     }
 }
