@@ -4,24 +4,26 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\StoreUserRequest;
 use App\Http\Requests\UpdateUserRequest;
+use App\Http\Resources\UserResource;
 use App\Models\User;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Facades\Hash;
-use Laravel\Mcp\Request;
 
 class UserController extends Controller
 {
     /**
      * Listar todos os usuários.
      */
-    public function index(): JsonResponse
+    public function index(): AnonymousResourceCollection
     {
         $users = User::query()
-            ->select(['id', 'name', 'email', 'role', 'created_at'])
+            ->select(['id', 'name', 'email', 'role', 'created_at', 'updated_at'])
             ->latest()
             ->paginate(15);
 
-        return response()->json($users);
+        return UserResource::collection($users);
     }
 
     /**
@@ -40,28 +42,17 @@ class UserController extends Controller
 
         return response()->json([
             'message' => 'Usuário criado com sucesso.',
-            'user' => $user->only([
-                'id',
-                'name',
-                'email',
-                'role',
-            ]),
+            'user' => (new UserResource($user))->resolve($request),
         ], 201);
     }
 
     /**
      * Exibir um usuário específico.
      */
-    public function show(User $user): JsonResponse
+    public function show(Request $request, User $user): JsonResponse
     {
         return response()->json([
-            'user' => $user->only([
-                'id',
-                'name',
-                'email',
-                'role',
-                'created_at',
-            ]),
+            'user' => (new UserResource($user))->resolve($request),
         ]);
     }
 
@@ -72,7 +63,6 @@ class UserController extends Controller
         UpdateUserRequest $request,
         User $user
     ): JsonResponse {
-
         $data = $request->validated();
 
         if (isset($data['password'])) {
@@ -83,12 +73,7 @@ class UserController extends Controller
 
         return response()->json([
             'message' => 'Usuário atualizado com sucesso.',
-            'user' => $user->only([
-                'id',
-                'name',
-                'email',
-                'role',
-            ]),
+            'user' => (new UserResource($user))->resolve($request),
         ]);
     }
 
