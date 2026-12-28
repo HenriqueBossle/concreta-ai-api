@@ -27,7 +27,10 @@ class ConcretingController extends Controller
 
         $concreting = $construction->concreting()->create($request->validated());
 
-        return response()->json($concreting, 201);
+        return response()->json(
+            (new ConcretingResource($concreting))->resolve($request),
+            201,
+        );
     }
 
     public function show(Concreting $concreting)

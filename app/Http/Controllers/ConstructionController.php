@@ -26,7 +26,10 @@ class ConstructionController extends Controller
         $data['user_id'] = $request->user()->id;
         $construction = Construction::create($data);
 
-        return response()->json($construction, 201);
+        return response()->json(
+            (new ConstructionResource($construction))->resolve($request),
+            201,
+        );
     }
 
     public function show(Construction $construction)
