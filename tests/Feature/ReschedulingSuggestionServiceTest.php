@@ -47,6 +47,8 @@ it('does not suggest rescheduling for low risk concreting', function () {
 });
 
 it('suggests the lowest-risk alternative forecast', function () {
+    $this->travelTo('2026-12-20 09:00:00');
+
     $construction = Construction::query()->create([
         'name' => 'Obra 1',
         'customer' => 'Cliente',
