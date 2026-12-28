@@ -56,7 +56,7 @@ it('suggests the lowest-risk alternative forecast', function () {
 
     $concreting = Concreting::query()->create([
         'construction_id' => $construction->id,
-        'date' => '2026-12-23',
+        'date' => '2026-12-24',
         'shift' => Shift::Morning,
         'volume_m3' => 10,
         'type' => 'Laje',
