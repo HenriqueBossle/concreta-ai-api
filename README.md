@@ -28,7 +28,7 @@ O projeto está sendo desenvolvido em etapas, com a proposta de evoluir para uma
 
 ## 🚀 Funcionalidades implementadas
 
-### Semana 1 — Fundação e integração meteorológica
+### Etapa 1 — Fundação e integração meteorológica
 
 - [x] Estrutura inicial da aplicação Laravel.
 - [x] Modelagem do banco de dados com migrations e relacionamentos.
@@ -217,14 +217,24 @@ Em outro terminal:
 php artisan schedule\:work
 \`\`\`
 
-## 🗺️ Próximas etapas
+## 🗺️ Status e próximas etapas
 
-O desenvolvimento está organizado em quatro Etapas:
+### Itens da Etapa 2
+
+| Item | Status | Situação |
+| ---- | ------ | -------- |
+| **P1 — Controllers, Form Requests e API Resources** | Concluído | Os endpoints usam Form Requests para validação e Resources para serializar os dados de entidades. |
+| **P2 — Policies por perfil (operador/admin)** | Concluído para os endpoints existentes | Policies protegem obras e concretagens; o gerenciamento de usuários exige perfil admin. Há testes de autorização por perfil. |
+| **P3 — Sugestão de reagendamento para o próximo turno de baixo risco** | Pendente | Hoje a sugestão escolhe a previsão futura de menor pontuação que seja inferior ao risco atual. Falta definir/aplicar o limite de classificação de baixo risco e escolher o primeiro turno que o satisfaça, em vez de procurar a menor pontuação em toda a janela. |
+| **P4 — Testes de feature dos endpoints principais** | Parcial | Os principais fluxos têm testes. Falta cobrir por HTTP o cenário positivo de `GET /api/concretings/{concreting}/rescheduling-suggestion`; o cenário positivo atual testa o serviço diretamente. |
+| **P5 — GitHub Actions com Pint e Pest em todo PR** | Concluído | O workflow `.github/workflows/ci.yml` executa Pint e Pest em pull requests. |
+
+### Próximas etapas do projeto
 
 - [x] **Etapa 1 — Fundação:** modelagem, integração com INMET, cache, cálculo de risco, testes e importação agendada.
-- [ ] **Etapa 2 — API:** endpoints REST, autenticação com Laravel Sanctum, Policies, Form Requests e documentação.
+- [ ] **Finalizar a Etapa 2 — API:** implementar a regra de reagendamento descrita no P3, adicionar o teste de feature pendente do P4 e documentar rotas, parâmetros e formatos de resposta da API.
 - [ ] **Etapa 3 — Inteligência Artificial e Front-end:** geração de comunicados com IA, processamento em filas e interface React.
-- [ ] **Etapa 4 — Finalização:** integração com dados de custos do SINAPI/IBGE, deploy e documentação completa.
+- [ ] **Etapa 4 — Finalização:** integração com dados de custos do SINAPI/IBGE e deploy.
 
 ## 🔒 Segurança e dados
 
