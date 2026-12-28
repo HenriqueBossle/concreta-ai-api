@@ -1,7 +1,7 @@
 <?php
 
-use App\Models\WeatherForecast;
 use App\Models\RiskRule;
+use App\Models\WeatherForecast;
 use App\Services\RiskCalculatorService;
 
 it('calculates risk', function () {
@@ -37,7 +37,7 @@ it('calculates risk', function () {
 
     ]);
 
-    $service = new RiskCalculatorService();
+    $service = new RiskCalculatorService;
 
     $result = $service->calculate($weatherForecast, $riskRules);
 

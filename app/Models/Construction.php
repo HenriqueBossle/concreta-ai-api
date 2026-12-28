@@ -11,17 +11,19 @@ class Construction extends Model
     use HasFactory;
 
     protected $fillable = [
-        "name",
-        "customer",
-        "municipality_ibge",
-        "tecnical_lead" //Responsavel tecnico
+        'name',
+        'customer',
+        'municipality_ibge',
+        'tecnical_lead', // Responsavel tecnico
     ];
 
-    public function concreting() : HasMany{
+    public function concreting(): HasMany
+    {
         return $this->hasMany(Concreting::class);
     }
 
-    public function riskAssessment() : HasMany{
+    public function riskAssessment(): HasMany
+    {
         return $this->hasMany(RiskAssessment::class);
     }
 

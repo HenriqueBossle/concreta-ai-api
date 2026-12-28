@@ -2,7 +2,9 @@
 
 namespace Database\Factories;
 
+use App\Models\Construction;
 use App\Models\RiskAssessment;
+use App\Models\WeatherForecast;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 /**
@@ -18,11 +20,11 @@ class RiskAssessmentFactory extends Factory
     public function definition(): array
     {
         return [
-            'level' => $this->faker->randomElement(["Alto", "Medio", "Baixo"]),
+            'level' => $this->faker->randomElement(['Alto', 'Medio', 'Baixo']),
             'score' => $this->faker->randomDigit(),
             'reasons' => $this->faker->sentences(3),
-            'construction_id' => \App\Models\Construction :: factory (), 
-            'weather_forecast_id' => \App\Models\WeatherForecast :: factory () 
+            'construction_id' => Construction::factory(),
+            'weather_forecast_id' => WeatherForecast::factory(),
         ];
     }
 }

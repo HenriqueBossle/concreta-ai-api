@@ -18,7 +18,7 @@ return new class extends Migration
             $table->string('email')->unique();
             $table->timestamp('email_verified_at')->nullable();
             $table->string('password');
-            $table->enum('role', UserRole::cases())->default(UserRole::OPERATOR);             
+            $table->enum('role', UserRole::cases())->default(UserRole::OPERATOR);
             $table->rememberToken();
             $table->timestamps();
         });

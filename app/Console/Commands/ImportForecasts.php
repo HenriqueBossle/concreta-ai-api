@@ -11,21 +11,21 @@ use Symfony\Component\Console\Attribute\AsCommand;
 
 class ImportForecasts extends Command
 {
-
     public function handle(InmetClientService $inmetClientService)
     {
         $constructions = Construction::query()
             ->whereNotNull('municipality_ibge')
             ->get()
             ->unique('municipality_ibge');
-        foreach($constructions as $construction){
-            try{
+        foreach ($constructions as $construction) {
+            try {
                 $inmetClientService->getForecastMunicipality($construction);
-                $this->info("Executando a importação da previsão do INMET...");
-                
-            } catch(\Throwable $e) {
-                $this->error("Erro no município {$construction->municipality_ibge}: " . $e->getMessage());
+                $this->info('Executando a importação da previsão do INMET...');
+
+            } catch (\Throwable $e) {
+                $this->error("Erro no município {$construction->municipality_ibge}: ".$e->getMessage());
                 report($e);
+
                 continue;
             }
         }
@@ -33,6 +33,4 @@ class ImportForecasts extends Command
 
         return self::SUCCESS;
     }
-
-    
 }

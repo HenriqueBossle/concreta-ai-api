@@ -8,9 +8,9 @@ class RiskRule extends Model
 {
     protected $fillable = [
         'variable',
-        'threshold', //limite
+        'threshold', // limite
         'weight',
-        'is_active', 
+        'is_active',
     ];
 
     protected function casts(): array

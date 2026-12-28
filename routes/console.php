@@ -1,7 +1,6 @@
 <?php
 
 use App\Console\Commands\ImportForecasts;
-use App\Services\InmetClientService;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 use Illuminate\Support\Facades\Schedule;

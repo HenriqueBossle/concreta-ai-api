@@ -21,11 +21,12 @@ class Communication extends Model
         return [
             'type' => CommunicationType::class,
             'source' => CommunicationSource::class,
-            "generated_at" => "datetime"
+            'generated_at' => 'datetime',
         ];
     }
 
-    public function concreting() : BelongsTo{
+    public function concreting(): BelongsTo
+    {
         return $this->belongsTo(Concreting::class);
     }
 }
