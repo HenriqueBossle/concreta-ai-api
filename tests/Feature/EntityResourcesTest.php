@@ -184,6 +184,7 @@ test('user resource does not expose credentials', function () {
         'id',
         'name',
         'email',
+        'role',
         'created_at',
         'updated_at',
     ])->and($data)->not->toHaveKeys(['password', 'remember_token']);
