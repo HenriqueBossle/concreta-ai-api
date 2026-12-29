@@ -13,6 +13,16 @@ class ReschedulingSuggestionController extends Controller
     {
         $suggestion = $this->service->suggest($concreting);
 
-        return response()->json($suggestion);
+        if ($suggestion === null) {
+            return response()->json([
+                'message' => 'Nenhuma sugestão de reagendamento disponível.',
+                'data' => null,
+            ]);
+        }
+
+        return response()->json([
+            'message' => 'Sugestão de reagendamento encontrada.',
+            'data' => $suggestion,
+        ]);
     }
 }

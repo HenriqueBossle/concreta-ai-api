@@ -135,6 +135,9 @@ it('returns null rescheduling suggestion when no risk assessment exists', functi
 
     $response = $this->getJson("/api/concretings/{$concreting->id}/rescheduling-suggestion");
 
-    $response->assertOk();
-    expect($response->json())->toBe([]);
+    $response->assertOk()
+        ->assertExactJson([
+            'message' => 'Nenhuma sugestão de reagendamento disponível.',
+            'data' => null,
+        ]);
 });

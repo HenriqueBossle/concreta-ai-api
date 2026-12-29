@@ -46,7 +46,7 @@ it('does not suggest rescheduling for low risk concreting', function () {
     expect($service->suggest($concreting))->toBeNull();
 });
 
-it('suggests the lowest-risk alternative forecast', function () {
+it('suggests the next low-risk alternative forecast', function () {
     $this->travelTo('2026-12-20 09:00:00');
 
     $construction = Construction::query()->create([
@@ -77,6 +77,12 @@ it('suggests the lowest-risk alternative forecast', function () {
         Shift::Afternoon,
         rain: 2,
     );
+    createForecast(
+        $construction,
+        '2026-12-28',
+        Shift::Night,
+        rain: 0,
+    );
 
     RiskRule::query()->create([
         'variable' => 'rain',
@@ -102,6 +108,55 @@ it('suggests the lowest-risk alternative forecast', function () {
         'score' => 0,
         'reasons' => [],
     ]);
+});
+
+it('does not suggest a forecast when no low-risk alternative exists', function () {
+    $this->travelTo('2026-12-20 09:00:00');
+
+    $construction = Construction::query()->create([
+        'name' => 'Obra 1',
+        'customer' => 'Cliente',
+        'municipality_ibge' => '4314902',
+        'tecnical_lead' => 'Responsavel',
+    ]);
+
+    $concreting = Concreting::query()->create([
+        'construction_id' => $construction->id,
+        'date' => '2026-12-24',
+        'shift' => Shift::Morning,
+        'volume_m3' => 10,
+        'type' => 'Laje',
+        'status' => 'SCHEDULED',
+    ]);
+
+    createForecast(
+        $construction,
+        '2026-12-28',
+        Shift::Afternoon,
+        rain: 20,
+    );
+
+    RiskRule::query()->create([
+        'variable' => 'rain',
+        'threshold' => 10,
+        'weight' => 5,
+        'is_active' => true,
+    ]);
+
+    $assessment = new RiskAssessment([
+        'level' => RiskAssessmentLevel::High,
+        'score' => 5,
+        'reasons' => [],
+    ]);
+    $assessment->concreting()->associate($concreting);
+    $assessment->weatherForecast()->associate(
+        createForecast($construction, '2026-12-24', Shift::Morning, rain: 20)
+    );
+    $assessment->save();
+
+    $service = new ReschedulingSuggestionService(new RiskCalculatorService);
+
+    expect($service->suggest($concreting))->toBeNull();
 });
 
 function createForecast(
