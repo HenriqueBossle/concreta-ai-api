@@ -225,7 +225,7 @@ php artisan schedule\:work
 | ---- | ------ | -------- |
 | **P1 — Controllers, Form Requests e API Resources** | Concluído | Os endpoints usam Form Requests para validação e Resources para serializar os dados de entidades. |
 | **P2 — Policies por perfil (operador/admin)** | Concluído para os endpoints existentes | Policies protegem obras e concretagens; o gerenciamento de usuários exige perfil admin. Há testes de autorização por perfil. |
-| **P3 — Sugestão de reagendamento para o próximo turno de baixo risco** | Pendente | Hoje a sugestão escolhe a previsão futura de menor pontuação que seja inferior ao risco atual. Falta definir/aplicar o limite de classificação de baixo risco e escolher o primeiro turno que o satisfaça, em vez de procurar a menor pontuação em toda a janela. |
+| **P3 — Sugestão de reagendamento para o próximo turno de baixo risco** | Concluído | A sugestão procura, em ordem cronológica, previsões posteriores à concretagem dentro da janela de sete dias e retorna o primeiro turno cujo cálculo tenha `score === 0`, nenhuma regra ativa acionada. |
 | **P4 — Testes de feature dos endpoints principais** | Parcial | Os principais fluxos têm testes. Falta cobrir por HTTP o cenário positivo de `GET /api/concretings/{concreting}/rescheduling-suggestion`; o cenário positivo atual testa o serviço diretamente. |
 | **P5 — GitHub Actions com Pint e Pest em todo PR** | Concluído | O workflow `.github/workflows/ci.yml` executa Pint e Pest em pull requests. |
 

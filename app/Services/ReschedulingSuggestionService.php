@@ -73,13 +73,13 @@ class ReschedulingSuggestionService
             ->get()
             // Mantém somente uma previsão por data e turno.
             ->unique(fn ($forecast) => $this->slotKey($forecast))
+            ->sortBy(fn ($forecast) => $this->slotDateTime(
+                $forecast->date,
+                $forecast->shift->value
+            )->timestamp)
             ->values();
 
-        $bestForecast = null;
-        $bestResult = null;
-
         foreach ($forecasts as $forecast) {
-
             $forecastSlot = $this->slotDateTime(
                 $forecast->date,
                 $forecast->shift->value
@@ -101,41 +101,20 @@ class ReschedulingSuggestionService
                 $riskRules
             );
 
-            // A nova previsão precisa apresentar risco menor.
-            if ($result['score'] >= $assessment->score) {
+            // Risco baixo significa que nenhuma regra ativa foi acionada.
+            if ($result['score'] !== 0) {
                 continue;
             }
 
-            // Seleciona o menor score.
-            // Em caso de empate, escolhe a data/turno mais próximo.
-            if (
-                $bestForecast === null
-                || $result['score'] < $bestResult['score']
-                || (
-                    $result['score'] === $bestResult['score']
-                    && $forecastSlot->lessThan(
-                        $this->slotDateTime(
-                            $bestForecast->date,
-                            $bestForecast->shift->value
-                        )
-                    )
-                )
-            ) {
-                $bestForecast = $forecast;
-                $bestResult = $result;
-            }
+            return [
+                'date' => $forecast->date->toDateString(),
+                'shift' => $forecast->shift->value,
+                'score' => $result['score'],
+                'reasons' => $result['reasons'],
+            ];
         }
 
-        if ($bestForecast === null) {
-            return null;
-        }
-
-        return [
-            'date' => $bestForecast->date->toDateString(),
-            'shift' => $bestForecast->shift->value,
-            'score' => $bestResult['score'],
-            'reasons' => $bestResult['reasons'],
-        ];
+        return null;
     }
 
     /**
