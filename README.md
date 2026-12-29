@@ -93,11 +93,6 @@ A consulta utiliza o código IBGE do município cadastrado na obra.
 - `throw()`: transforma respostas HTTP de erro em exceções.
 - `Cache::remember()`: armazena os resultados temporariamente.
 
-|   |    |
-| - | -: |
-|   |    |
-|   |    |
-
 O cache reduz requisições desnecessárias à API externa, evitando consultas repetidas para informações que ainda estão armazenadas.
 
 ### Fontes externas
@@ -116,18 +111,18 @@ O comando também trata exceções individualmente, permitindo continuar o proce
 
 **Agendamento configurado:**
 
-\`\`\`php
+```php
 Schedule::command(ImportForecasts::class)
 ->dailyAt('07:00');
-\`\`\`
+```
 
 A importação é executada diariamente às 07h.
 
 Para executar o agendador durante o desenvolvimento:
 
-\`\`\`bash
-php artisan schedule\:work
-\`\`\`
+```bash
+php artisan schedule:work
+```
 
 ## 🛠️ Tecnologias utilizadas
 
@@ -156,6 +151,54 @@ O projeto utiliza separação de responsabilidades para facilitar a manutenção
 | `Migrations`            | Estrutura e evolução do banco de dados                  |
 | `Seeders`               | Inserção de dados fictícios para desenvolvimento        |
 
+## 🔐 API e autenticação
+
+A API utiliza autenticação por token do Laravel Sanctum. As rotas de cadastro e login são públicas; as demais rotas abaixo exigem o token enviado no cabeçalho `Authorization: Bearer <token>`. Os dados de entidades são validados por Form Requests e serializados com API Resources.
+
+| Método | Rota | Acesso | Descrição |
+| ------ | ---- | ------ | --------- |
+| `POST` | `/api/register` | Público | Cadastra um usuário operador. |
+| `POST` | `/api/login` | Público | Autentica e retorna o token de acesso. |
+| `GET` | `/api/user` | Autenticado | Retorna os dados do usuário autenticado. |
+| `POST` | `/api/logout` | Autenticado | Revoga o token atual. |
+| `apiResource` | `/api/users` | Admin | Lista, consulta, cadastra, atualiza e remove usuários. |
+| `apiResource` | `/api/constructions` | Admin e operador | Gerencia obras; exclusão é restrita a admin. |
+| `GET`, `POST` | `/api/constructions/{construction}/concretings` | Admin e operador | Lista ou cadastra concretagens da obra. |
+| `GET`, `PUT/PATCH`, `DELETE` | `/api/concretings/{concreting}` | Admin e operador | Consulta, atualiza ou remove uma concretagem; exclusão é restrita a admin. |
+| `GET` | `/api/dashboard/weekly?start=YYYY-MM-DD` | Autenticado | Retorna os dados do painel semanal a partir da data informada. |
+| `GET` | `/api/concretings/{concreting}/rescheduling-suggestion` | Autenticado | Busca um turno futuro com risco calculado igual a zero. |
+
+Os endpoints de recursos seguem as rotas REST do Laravel. As rotas de gerenciamento de usuários são limitadas ao perfil `admin`; obras e concretagens têm autorização por policy para os perfis `admin` e `operator`, com remoção restrita ao admin.
+
+O endpoint do painel semanal exige o parâmetro de consulta `start`, no formato `YYYY-MM-DD`. As rotas de listagem e detalhe não recebem parâmetros de consulta específicos; as rotas de criação e atualização validam os campos da entidade e retornam os dados serializados pelo Resource correspondente. Falhas de validação retornam HTTP `422`, e tentativas sem autenticação retornam HTTP `401`.
+
+### Sugestão de reagendamento
+
+`GET /api/concretings/{concreting}/rescheduling-suggestion` não recebe parâmetros adicionais. A resposta inclui o primeiro turno disponível após a concretagem original, dentro dos próximos sete dias, cuja pontuação de risco seja zero. Se não houver avaliação de risco aplicável ou turno elegível, `data` será `null`.
+
+Exemplo de resposta com sugestão:
+
+```json
+{
+  "message": "Sugestão de reagendamento encontrada.",
+  "data": {
+    "date": "2026-12-31",
+    "shift": "MORNING",
+    "score": 0,
+    "reasons": []
+  }
+}
+```
+
+Exemplo sem sugestão:
+
+```json
+{
+  "message": "Nenhuma sugestão de reagendamento disponível.",
+  "data": null
+}
+```
+
 ## ⚙️ Como executar o projeto
 
 ### Pré-requisitos
@@ -166,73 +209,73 @@ O projeto utiliza separação de responsabilidades para facilitar a manutenção
 
 ### 1. Clone o repositório
 
-\`\`\`bash
+```bash
 git clone [https://github.com/HenriqueBossle/concreta-ai-api.git](https://github.com/HenriqueBossle/concreta-ai-api.git)
 cd concreta-ai-api
-\`\`\`
+```
 
 ### 2. Instale as dependências
 
-\`\`\`bash
+```bash
 composer install
-\`\`\`
+```
 
 ### 3. Configure o ambiente
 
-\`\`\`bash
+```bash
 cp .env.example .env
-\`\`\`
+```
 
 A configuração inicial do repositório utiliza SQLite. Confira as configurações do banco no arquivo `.env`.
 
 ### 4. Gere a chave da aplicação
 
-\`\`\`bash
-php artisan key\:generate
-\`\`\`
+```bash
+php artisan key:generate
+```
 
 ### 5. Execute as migrations e seeders
 
-\`\`\`bash
+```bash
 php artisan migrate --seed
-\`\`\`
+```
 
 ### 6. Inicie a aplicação
 
-\`\`\`bash
+```bash
 php artisan serve
-\`\`\`
+```
 
 ### 7. Execute os testes
 
-\`\`\`bash
+```bash
 php artisan test
-\`\`\`
+```
 
 ### 8. Execute o agendador
 
 Em outro terminal:
 
-\`\`\`bash
-php artisan schedule\:work
-\`\`\`
+```bash
+php artisan schedule:work
+```
 
 ## 🗺️ Status e próximas etapas
 
-### Itens da Etapa 2
+### Etapa 2 — API e regras de acesso
 
 | Item | Status | Situação |
 | ---- | ------ | -------- |
 | **P1 — Controllers, Form Requests e API Resources** | Concluído | Os endpoints usam Form Requests para validação e Resources para serializar os dados de entidades. |
 | **P2 — Policies por perfil (operador/admin)** | Concluído para os endpoints existentes | Policies protegem obras e concretagens; o gerenciamento de usuários exige perfil admin. Há testes de autorização por perfil. |
 | **P3 — Sugestão de reagendamento para o próximo turno de baixo risco** | Concluído | A sugestão procura, em ordem cronológica, previsões posteriores à concretagem dentro da janela de sete dias e retorna o primeiro turno cujo cálculo tenha `score === 0`, nenhuma regra ativa acionada. |
-| **P4 — Testes de feature dos endpoints principais** | Parcial | Os principais fluxos têm testes. Falta cobrir por HTTP o cenário positivo de `GET /api/concretings/{concreting}/rescheduling-suggestion`; o cenário positivo atual testa o serviço diretamente. |
+| **P4 — Testes de feature dos endpoints principais** | Parcial | Os principais fluxos têm testes. A rota de sugestão possui teste HTTP para resposta sem sugestão; o cenário positivo está coberto no serviço, mas ainda falta o teste HTTP correspondente. |
 | **P5 — GitHub Actions com Pint e Pest em todo PR** | Concluído | O workflow `.github/workflows/ci.yml` executa Pint e Pest em pull requests. |
 
 ### Próximas etapas do projeto
 
 - [x] **Etapa 1 — Fundação:** modelagem, integração com INMET, cache, cálculo de risco, testes e importação agendada.
-- [ ] **Finalizar a Etapa 2 — API:** implementar a regra de reagendamento descrita no P3, adicionar o teste de feature pendente do P4 e documentar rotas, parâmetros e formatos de resposta da API.
+- [ ] **Finalizar a Etapa 2 — API:** adicionar o teste HTTP positivo pendente do P4. A regra de reagendamento e a documentação das rotas, parâmetros e respostas já estão implementadas.
 - [ ] **Etapa 3 — Inteligência Artificial e Front-end:** geração de comunicados com IA, processamento em filas e interface React.
 - [ ] **Etapa 4 — Finalização:** integração com dados de custos do SINAPI/IBGE e deploy.
 
